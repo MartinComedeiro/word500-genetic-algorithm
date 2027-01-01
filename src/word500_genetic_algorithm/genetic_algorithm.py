@@ -1,4 +1,5 @@
 import random
+from collections import Counter
 
 class GeneticAlgorithm:
     POPULATION_SIZE = 60
@@ -13,4 +14,22 @@ class GeneticAlgorithm:
 
     def create_initial_population(self):
         self.population = self.random.sample(self.words, self.population_size)
+
+    def fitness(self, word):
+        score = 0
+        remaining = list(self.solution)
+
+        # Primero puntuamos las letras en la posición correcta con un score de 2.
+        for index, letter in enumerate(word):
+            if letter == self.solution[index]:
+                score += 2
+                remaining.remove(letter)
+
+        # Después puntuamos letras correctas en otra posición con un score de 1.
+        for index, letter in enumerate(word):
+            if letter != self.solution[index] and letter in remaining:
+                score += 1
+                remaining.remove(letter)
+
+        return score
 
