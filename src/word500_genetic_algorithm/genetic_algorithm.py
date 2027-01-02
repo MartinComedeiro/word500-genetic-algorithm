@@ -1,5 +1,4 @@
 import random
-from collections import Counter
 
 class GeneticAlgorithm:
     POPULATION_SIZE = 60
@@ -33,3 +32,15 @@ class GeneticAlgorithm:
 
         return score
 
+
+    #calcula la puntuación de todas las palabras de la población y las ordena de mayor a menor según su puntuación
+    def evaluate_population(self):
+        evaluated = []
+
+        #lista de tuplas (palabra, puntuación)
+        for word in self.population:
+            score = self.fitness(word)
+            evaluated.append((word, score))
+
+        evaluated.sort(key=lambda result: result[1], reverse=True)
+        return evaluated
